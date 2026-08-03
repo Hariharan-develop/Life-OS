@@ -5,9 +5,11 @@ from dotenv import load_dotenv
 from google import genai
 
 st.set_page_config(page_title="Life-OS Dashboard", layout="wide")
-load_dotenv()
-
-api = os.getenv("GEMINI_API_KEY")
+try:
+    API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    load_dotenv()
+    API_KEY = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api) if api else None
 
 st.title("Life-OS Wellbeing Dashboard")
