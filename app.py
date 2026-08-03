@@ -1,19 +1,18 @@
 import streamlit as st
 import pandas as pd
-import os, time, urllib.parse
-from dotenv import load_dotenv
+import os
+import time
+import urllib.parse
 from google import genai
 
 st.set_page_config(page_title="Life-OS Dashboard", layout="wide")
+
 try:
     API_KEY = st.secrets["GEMINI_API_KEY"]
 except Exception:
-    load_dotenv()
     API_KEY = os.getenv("GEMINI_API_KEY")
-client = genai.Client(api_key=api) if api else None
 
-st.title("Life-OS Wellbeing Dashboard")
-st.caption("Track your screen time and get AI advice.")
+client = genai.Client(api_key=API_KEY) if API_KEY else None
 
 @st.cache_data
 def load_data():
